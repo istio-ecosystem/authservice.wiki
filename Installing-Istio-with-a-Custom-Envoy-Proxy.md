@@ -1,13 +1,13 @@
 ## Version of Istio
 
-At the time of writing, we are targeting Istio 1.4.0 as the version to build our custom proxy sidecar docker image against.
+At the time of writing, the team targeted Istio 1.4.0 as the version to build the custom proxy sidecar docker image against.
 
 ## Create a VM to build the custom Envoy/Proxy image
-We created an N1 VM [on GCP in the oak project](https://console.cloud.google.com/compute/instances?project=cf-identity-service-oak&instancessize=50) with 96 cpus (high cpu type) and with 120 GB SSD drive and selected Ubuntu 18.04 LTS as the operating system.
+Create an N1 VM  with 96 cpus (high cpu type) and with 120 GB SSD drive and selected Ubuntu 18.04 LTS as the operating system.
 
-Connect to the VM in preparation of acquiring the necessary build tools. We used an ssh command we found in the Google Cloud Console:
+Connect to the VM in preparation of acquiring the necessary build tools. Use this ssh command:
 ```bash
-gcloud beta compute --project "cf-identity-service-oak" ssh --zone "us-central1-b" "istio-proxy-build-tools-2019-11-18"
+gcloud beta compute --project "gcp-project-name" ssh --zone "us-central1-b" "vm-name"
 ```
 
 Install the required build tools
@@ -45,10 +45,10 @@ sudo apt-get install -y docker-ce docker-ce-cli containerd.io
 # Allow non-root users to run docker commands (see https://docs.docker.com/install/linux/linux-postinstall)
 sudo usermod -aG docker $USER
 sudo systemctl enable docker
-# Log out and log back in so that your group membership is re-evaluated
+# Log out and log back in so that group membership is re-evaluated
 exit
 ```
-After you have logged out, log back into the VM and continue installing build tools.
+After logging out, log back into the VM and continue installing build tools.
 ```bash
 # Verify that docker is installed correctly:
 docker run hello-world
@@ -63,7 +63,7 @@ tar xvf google-cloud-sdk-271.0.0-linux-x86_64.tar.gz
   --command-completion true \
   --path-update true \
   --additional-components docker-credential-gcr
-# Log out and log back in so that your path is updated
+# Log out and log back in so that the path is updated
 exit
 ```
 Log back in to be ready to continue.
@@ -78,17 +78,17 @@ git clone https://github.com/istio/envoy.git envoy
 git clone https://github.com/istio/proxy.git proxy
 git clone https://github.com/istio/istio.git istio
 ```
-- The envoy project is the Istio community's fork of Envoy used to provide the envoy proxy server. We need this project because we will make our custom changes in this project.
-- The proxy project is used to build Istio's version of Envoy which includes Istio's custom extensions. We will use this to build the binary that includes our custom changes.
-- The istio project is the top-level repo for Istio. We will use it to build the docker image for the sidecar, which will include the proxy binary built from the proxy repo.
+- The envoy project is the Istio community's fork of Envoy used to provide the envoy proxy server. This project is needed because custom changes will be made in this project.
+- The proxy project is used to build Istio's version of Envoy which includes Istio's custom extensions. This will be used to build the binary that includes the custom changes.
+- The istio project is the top-level repo for Istio. It will be used to build the docker image for the sidecar, which will include the proxy binary built from the proxy repo.
 
 
 ## Use istio/proxy and istio/envoy together to build the envoy binary
 1. `cd ~/workspace/envoy`
 2. `git checkout release-1.4`
 3. Apply these changes (also shown in the diff below):
-   1. Manually apply this PR, because someone deleted the GitHub repo and this PR points the code to a mirror of the original repo: https://github.com/envoyproxy/envoy/pull/9072/commits/05f9c66748bba3ef60fb7ffc3511ecb3e42e59b4
-   1. Manually apply this PR, as it contains our bug fix: https://github.com/envoyproxy/envoy/pull/8668/commits/d4db053425274b8d7778868c6dc29122fc9002bf
+   1. Manually apply this PR, because the GitHub repo was deleted. This PR points the code to a mirror of the original repo: https://github.com/envoyproxy/envoy/pull/9072/commits/05f9c66748bba3ef60fb7ffc3511ecb3e42e59b4
+   1. Manually apply this PR, as it contains the bug fix: https://github.com/envoyproxy/envoy/pull/8668/commits/d4db053425274b8d7778868c6dc29122fc9002bf
 
 ```diff
 diff --git a/bazel/repositories.bzl b/bazel/repositories.bzl
@@ -165,9 +165,9 @@ index 3878c2ba9..a6ea4a43d 100644
 4. `cd ~/workspace/proxy`
 5. `git checkout 1.4.0`
 6. Apply these changes (also shown in the diff below):
-   1. Mount our local clone of istio/envoy into the build container, and do not remove the container when the build finishes
+   1. Mount the local clone of istio/envoy into the build container, and do not remove the container when the build finishes
    1. Edit `WORKSPACE` to use the local clone of istio/envoy as the envoy source code instead of downloading it from github
-   1. In `Makefile.overrides.mk` we configure a different container image for use with `BUILD_WITH_CONTAINER`
+   1. In `Makefile.overrides.mk`, configure a different container image for use with `BUILD_WITH_CONTAINER`
 
 ```diff
 diff --git a/Makefile b/Makefile
@@ -248,34 +248,34 @@ index d8d64db..21cab53 100644
 7. `cd ~/workspace/proxy`
 8. `bazel clean --expunge --async && BUILD_WITH_CONTAINER=1 make build` to build
 9. `docker container ls` to find the container that was just used to build
-10. `docker cp $CONTAINER_ID:/work/bazel-out/k8-fastbuild/bin/src/envoy/envoy .` to copy the built binary out of the container to your current directory
+10. `docker cp $CONTAINER_ID:/work/bazel-out/k8-fastbuild/bin/src/envoy/envoy .` to copy the built binary out of the container to the current directory
 
 ## Use istio/istio to build the container image
 1. `cd workspace/istio`
 1. `git checkout 1.4.0`
-1. `export GOPATH=$HOME/go` The following steps will use this directory as a cache. It does not need to exist before running the following steps. Feel free to `rm -rf $HOME/go` if you want to start clean.
-1. This will copy your `envoy` binary from your istio/proxy repo into the appropriate place for this repo to use:
+1. `export GOPATH=$HOME/go` The following steps will use this directory as a cache. It does not need to exist before running the following steps. Feel free to run `rm -rf $HOME/go` if to start clean.
+1. This will copy the `envoy` binary from the `istio/proxy` repo into the appropriate place for this repo to use:
    ```
    rm -f /home/pivotal/go/out/linux_amd64/release/istio_is_init
    USE_LOCAL_PROXY=1 ISTIO_ENVOY_LOCAL_PATH=/home/pivotal/workspace/proxy/envoy make init
    ```
-1. Build the docker container which will include your custom built envoy binary: `USE_LOCAL_PROXY=1 ISTIO_ENVOY_LOCAL=/home/pivotal/workspace/proxy/envoy  make docker.proxyv2`
+1. Build the docker container which will include the custom built envoy binary: `USE_LOCAL_PROXY=1 ISTIO_ENVOY_LOCAL=/home/pivotal/workspace/proxy/envoy  make docker.proxyv2`
    - Note: see [istio-docker.mk](https://github.com/istio/istio/blob/1.4.0/tools/istio-docker.mk#L99-L113) for definition of the docker.proxyv2 target
 1. Confirm that the envoy executable can be started and has the right git sha, run "envoy --version" inside the container: `docker run --entrypoint envoy <the-built-image-id> --version`
-1. tag and push the container image that you just built:
+1. tag and push the container image that was just built:
    ```bash
-   docker tag <the-built-image-id> gcr.io/cf-identity-service-oak/patched-sidecar:istio-envoy-1.4.0-plus-patch
+   docker tag <the-built-image-id> gcr.io/gcp-project-name/patched-sidecar:istio-envoy-1.4.0-plus-patch
    gcloud auth login
    gcloud auth configure-docker
-   docker push gcr.io/cf-identity-service-oak/patched-sidecar:istio-envoy-1.4.0-plus-patch
+   docker push gcr.io/gcp-project-name/patched-sidecar:istio-envoy-1.4.0-plus-patch
    ```
-1. Once you have pushed the container image, you are most likely finished with the build server, so you can log out of glcoud using `gcloud auth revoke` and then stop the VM to save money.
+1. Once the container image is pushed, the build server is not needed anymore. Log out of glcoud using `gcloud auth revoke` and then stop the VM to save money.
 
 ## Download the Official Istio Release
 
-We are targeting [Istio 1.4.0](https://github.com/istio/istio/releases/tag/1.4.0) as the version to build our custom proxy sidecar docker image against.
+Target [Istio 1.4.0](https://github.com/istio/istio/releases/tag/1.4.0) as the version to build the custom proxy sidecar docker image against.
 
-1. Download the official Istio release on your iMac:
+1. Download the official Istio release:
    ```bash
    cd workspace
    wget https://github.com/istio/istio/releases/download/1.4.0/istio-1.4.0-osx.tar.gz
@@ -297,7 +297,7 @@ index a4c97a6..38fcc95 100644
 -      {{- else }}
 -        image: "{{ annotation .ObjectMeta `sidecar.istio.io/proxyImage` .Values.global.hub }}/{{ .Values.global.proxy.image }}:{{ .Values.global.tag }}"
 -      {{- end }}
-+        image: "gcr.io/cf-identity-service-oak/patched-sidecar:istio-envoy-1.4.0-plus-patch"
++        image: "gcr.io/gcp-project-name/patched-sidecar:istio-envoy-1.4.0-plus-patch"
          ports:
          - containerPort: 15090
            protocol: TCP
@@ -314,18 +314,18 @@ index a4c97a6..38fcc95 100644
 ## Create a cluster and install Istio
 
 1. Create a GKE cluster:
-   1. Go to the GCP Console and select the project in which you would like to create a k8s cluster, e.g. the [OAK project](https://console.cloud.google.com/kubernetes/list?project=cf-identity-service-oak)
-   1. If you don’t already have them, install the [gcloud CLI](https://cloud.google.com/sdk/docs/quickstart-macos)
+   1. Go to the GCP Console and select the project to create a k8s cluster in.
+   1. Install the [gcloud CLI](https://cloud.google.com/sdk/docs/quickstart-macos)
      and the [kubectl CLI](https://kubernetes.io/docs/tasks/tools/install-kubectl/#install-kubectl-on-macos)
-   1. Click “Create Cluster”, choose “Standard Cluster”, and fill in a name for your cluster, e.g. “ryan-cluster”
-   1. Note the k8s version option. See the [Istio install docs](https://istio.io/docs/setup/kubernetes/) for the supported versions of k8s for the version of Istio that you would like to use. “Istio 1.2 has been tested with these Kubernetes releases: 1.12, 1.13, 1.14”.
-   1. Otherwise, you can accept the defaults.
+   1. Click “Create Cluster”, choose “Standard Cluster”, and fill in a name for the cluster, e.g. “ryan-cluster”
+   1. Note the k8s version option. See the [Istio install docs](https://istio.io/docs/setup/kubernetes/) for the supported versions of k8s. “Istio 1.4 has been tested with Kubernetes releases 1.13, 1.14, 1.15.”.
+   1. Otherwise, accept the defaults.
    1. Click “Create”.
-1. When it is finished creating, next we will [install Istio into the cluster](https://istio.io/docs/setup/kubernetes/)
-   1. [Prepare your k8s cluster](https://istio.io/docs/setup/kubernetes/platform-setup/gke/)
-      1. For testing purposes, we do not need to enable the Istio CNI feature, so we can skip that step
-      1. Login: `gcloud auth login your_email@pivotal.io`
-      1. Retrieve your credentials for kubectl: `gcloud container clusters get-credentials <your_cluster_name> --zone <your_cluster_zone> --project cf-identity-service-oak`
+1. When it is finished creating, [install Istio into the cluster](https://istio.io/docs/setup/kubernetes/)
+   1. [Prepare the k8s cluster](https://istio.io/docs/setup/kubernetes/platform-setup/gke/)
+      1. For testing purposes, skip enabling the Istio CNI feature
+      1. Login: `gcloud auth login your_email@example.com`
+      1. Retrieve credentials for kubectl: `gcloud container clusters get-credentials <your_cluster_name> --zone <your_cluster_zone> --project gcp-project-name`
       1. If kubectl commands do not work, grant cluster administrator permissions to the current user: `kubectl create clusterrolebinding cluster-admin-binding --clusterrole=cluster-admin --user=$(gcloud config get-value core/account)`
    1. Follow the [setup instructions](https://istio.io/docs/setup/getting-started/#install) for Istio
       1. Install Istio
@@ -349,10 +349,10 @@ index a4c97a6..38fcc95 100644
 1. `cd ~/workspace/istio-authn-authz-demo`
 1. Check the image name for the authservice container in the authcode-sample-app deployment in
    `~/workspace/istio-authn-authz-demo/sample-istio-policies/authcode/authcode-sample-app.yaml`.
-   Make sure it is set to the version of the authservice which you would like to test.
+   Make sure it is set to the version of the authservice to be tested.
 1. Get the ingress hostname: `source ./scripts/sample-apps/print-gateway-info-and-sample-app-url.sh`
 1. Update the `callback.hostname` and `landing_page` IP addresses in this file: `~/workspace/istio-authn-authz-demo/sample-istio-policies/authcode/authcode-sample-app-authservice-configmap.yaml`
    Use the value of `$INGRESS_HOSTNAME` as the new IP address.
 1. Generate and update certs for the authcode-app-gateway: `./scripts/istio/generate-self-signed-certs-for-gateway.sh`
-1. Deploy the authcode and resource server app to your k8s cluster, and set up the gateway for them: `./scripts/sample-apps/deploy-sample-apps.sh`
+1. Deploy the authcode and resource server app to the k8s cluster, and set up the gateway for them: `./scripts/sample-apps/deploy-sample-apps.sh`
 1. Wait for the deployment to finish: `watch kubectl get pods`
