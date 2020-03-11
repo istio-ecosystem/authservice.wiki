@@ -1,3 +1,5 @@
+# As of Authservice 0.2.0, there is no need to install Istio with a Custom Envoy Proxy. This docs will be deleted soon.
+
 ## Version of Istio
 
 At the time of writing, the team targeted Istio 1.4.0 as the version to build the custom proxy sidecar docker image against.
