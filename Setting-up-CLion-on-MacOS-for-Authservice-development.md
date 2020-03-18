@@ -21,17 +21,17 @@ To finish setting up CLion:
 5. Install the Bazel plugin.
 6. Quit CLion.
 7. Start CLion.
-8. On the "Welcome to CLion" dialog box, choose Import Bazel Project.
+8. On the Welcome to CLion dialog box, choose Import Bazel Project.
 9. For the workspace, choose /Users/pivotal/workspace/authservice
 10. For the Select Project View, choose Create from Scratch
-11. For the project data directory, again choose /Users/pivotal/workspace/authservice
-    For the project name, enter "authservice"
-    For infer name from, choose Workspace
+11. For the project data directory, again choose the directory where you cloned the repo, e.g. `/Users/pivotal/workspace/authservice`
+    For the project name, enter `authservice`
+    For infer name from, choose the Workspace radio button
 12. As a workaround for a an issue for handling dynamic linking on MacOS, follow these
     directions: https://github.com/istio-ecosystem/authservice/blob/master/bazel/boost.bzl#L60-L65
-13. If the project sync fails complaining that the bazel command does not exist, then
+13. If the project sync fails complaining that the `bazel` command does not exist, then
     open the CLion Preferences and choose Bazel Settings. Change the Bazel Binary Location
-    to `/usr/local/bin/bazel`, save the preferences
+    to `/usr/local/bin/bazel`, then click Save.
 14. Click the Sync Project button to re-run Bazel.
 15. If CLion did not auto-detect that this project uses git for source control, then
     open the CLion Preferences, click on Version Control, click the '+' button,
