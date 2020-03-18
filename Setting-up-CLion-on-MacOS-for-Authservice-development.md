@@ -26,8 +26,10 @@ To finish setting up CLion:
 11. For the project data directory, again choose the directory where you cloned the repo, e.g. `/Users/pivotal/workspace/authservice`
     For the project name, enter `authservice`
     For infer name from, choose the Workspace radio button
-12. As a workaround for a an issue for handling dynamic linking on MacOS, follow these
-    directions: https://github.com/istio-ecosystem/authservice/blob/master/bazel/boost.bzl#L60-L65
+12. As a workaround for a an issue for handling dynamic linking on MacOS, follow [these
+    directions](https://github.com/istio-ecosystem/authservice/blob/master/bazel/boost.bzl#L60-L65).
+    Please be careful to not commit and push that workaround, as it causes linux builds to fail.
+    Hopefully we can find a better way to handle this in the future so that no workaround is required.
 13. If the project sync fails complaining that the `bazel` command does not exist, then
     open the CLion Preferences and choose Bazel Settings. Change the Bazel Binary Location
     to `/usr/local/bin/bazel`, then click Save.
