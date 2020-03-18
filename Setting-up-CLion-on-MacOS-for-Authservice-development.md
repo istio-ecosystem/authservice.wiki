@@ -4,12 +4,11 @@ First install CLion and Bazel.
 2. Install the same version of bazel that we use for Authservice compilation. See [here](https://github.com/istio-ecosystem/authservice/blob/master/build/install-bazel.sh#L5) for latest version.
    ```
    pushd /tmp
-   bazel.sh#L5
-   BAZEL_VERSION=0.29.1
-   curl -LO https://github.com/bazelbuild/bazel/releases/download/${BAZEL_VERSION}/bazel-${BAZEL_VERSION}-installer-darwin-x86_64.sh
-   chmod +x bazel-${BAZEL_VERSION}-installer-darwin-x86_64.sh
-   ./bazel-${BAZEL_VERSION}-installer-darwin-x86_64.sh
-   bazel --version
+     BAZEL_VERSION=0.29.1
+     curl -LO https://github.com/bazelbuild/bazel/releases/download/${BAZEL_VERSION}/bazel-${BAZEL_VERSION}-installer-darwin-x86_64.sh
+     chmod +x bazel-${BAZEL_VERSION}-installer-darwin-x86_64.sh
+     ./bazel-${BAZEL_VERSION}-installer-darwin-x86_64.sh
+     bazel --version
    popd
    ```
 
