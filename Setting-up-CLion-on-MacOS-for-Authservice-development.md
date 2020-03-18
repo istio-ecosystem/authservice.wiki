@@ -60,4 +60,4 @@ To finish setting up CLion:
        ```
     1. Click OK
 17. Run both of the new targets that you just created to compile and run tests
-18. Optional: If you are using [git-duet](https://github.com/git-duet/git-duet) with `rubymine-git-wrapper`, then open the CLion Preferences dialog box, unfold Version Control, choose Git, change the Path to Git executable to be `/usr/local/bin/rubymine-git-wrapper`. This will enable making commits in the CLion UI using the appropriate git-duet settings.
+18. Optional: If you are using [git-duet](https://github.com/git-duet/git-duet) with `rubymine-git-wrapper`, then open the CLion Preferences dialog box, unfold Version Control, choose Git, change the Path to Git executable to be the path to the executable, e.g. `/usr/local/bin/rubymine-git-wrapper`. This will enable making commits in the CLion UI using the appropriate git-duet settings.
