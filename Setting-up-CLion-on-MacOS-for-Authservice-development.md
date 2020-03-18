@@ -1,3 +1,5 @@
+First install CLion and Bazel.
+
 1. Install CLion, e.g. `brew cask install clion`.
 2. Install the same version of bazel that we use for Authservice compilation. See [here](https://github.com/istio-ecosystem/authservice/blob/master/build/install-bazel.sh#L5) for latest version.
    ```
@@ -11,8 +13,8 @@
    popd
    ```
 
-To finish setting up clion:
-1. Launch clion
+To finish setting up CLion:
+1. Launch Clion
 2. Answer all of the first-time prompts
 3. When you get to the "Welcome to CLion" dialog box, pull down the Configure menu and choose Preferences.
 4. In the Preferences dialog box, search for "plugins".
@@ -29,29 +31,33 @@ To finish setting up clion:
     directions: https://github.com/istio-ecosystem/authservice/blob/master/bazel/boost.bzl#L60-L65
 13. If the project sync fails complaining that the bazel command does not exist, then
     open the CLion Preferences and choose Bazel Settings. Change the Bazel Binary Location
-    to /usr/local/bin/bazel, save the preferences
+    to `/usr/local/bin/bazel`, save the preferences
 14. Click the Sync Project button to re-run Bazel.
 15. If CLion did not auto-detect that this project uses git for source control, then
     open the CLion Preferences, click on Version Control, click the '+' button,
     click on the Project radio button, choose git, click OK, click OK.
 16. Add some commonly used run configurations:
-    Click "Add Configuration..." on the toolbar.
-    Click '+' and choose Bazel Command.
-    Name: Build and Run All Tests
-    Target expression: //test/...
-    Bazel command: test
-    Bazel flags:
+    1. Click "Add Configuration..." on the toolbar.
+    1. Click '+' and choose Bazel Command.
+    1. Name: `Build and Run All Tests`
+    1. Target expression: `//test/...`
+    1. Bazel command: `test`
+    1. Bazel flags:
+       ```
        --incompatible_depset_is_not_iterable=false
        --verbose_failures
        --strategy=TestRunner=standalone
        --test_output=all
-    Click Apply
-    Click '+' and choose Bazel Command.
-    Name: Build and Run All Tests
-    Target expression: //src/...
-    Bazel command: build
-    Bazel flags:
+       ```
+    1. Click Apply
+    1. Click '+' and choose Bazel Command.
+    1. Name: `Build and Run All Tests`
+    1. Target expression: `//src/...`
+    1. Bazel command: `build`
+    1. Bazel flags:
+       ```
        --incompatible_depset_is_not_iterable=false
        --verbose_failures
-    Click OK
+       ```
+    1. Click OK
 17. Run both of the new targets that you just created to compile and run tests
