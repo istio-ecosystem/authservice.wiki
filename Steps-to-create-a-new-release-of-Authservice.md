@@ -16,3 +16,4 @@
 1. Push a build of the authservice container, e.g. `docker push docker.pkg.github.com/istio-ecosystem/authservice/authservice:0.3.0-56b8339410b6`
 1. Go to https://github.com/istio-ecosystem/authservice/packages, click on `authservice`, click the `Write a description` button, and add a description like this one: `Release notes: https://github.com/istio-ecosystem/authservice/releases/tag/0.3.0`
 1. Copy the url of the package that you just created, e.g. https://github.com/istio-ecosystem/authservice/packages/42399, and add it to the end of the release notes of the release that you just created, e.g. `The container image for this release can be found here: https://github.com/istio-ecosystem/authservice/packages/42399`
+1. When you are ready to pusblish the DRAFT release, edit that release and click the Publish Release button.
