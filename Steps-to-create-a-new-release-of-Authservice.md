@@ -12,18 +12,18 @@
 1. Enter the release notes as the description. Consider using these section headers: New Features, Bugs Fixed, Breaking Changes, Known Limitations. Consider providing links to all of the fixed github issues. Also consider providing links to any changed documentation pages.  Here is a template to use for the release notes:
 
       ```
-      # New Features
+      ### New Features
       - Issue #63: Support http proxy servers when exchanging authcode for token
         - See new configuration option `proxy_uri` in [docs/README.md](docs/README.md)
       
-      # Bugs Fixed
+      ### Bugs Fixed
       - Issue #79: authservice fails to exchange authorization code for access token with keycloak
       
-      # Breaking Changes
-      None
+      ### Breaking Changes
+      - Note: remove this section if there are no breaking changes
       
-      # Known Limitations
-      No changes to known limitations (see previous release notes).
+      ### Known Limitations
+      - Note: remove this section if there are no new known limitations
       
       The container image for this release can be found here: https://github.com/istio-ecosystem/authservice/packages/42399
       ```
