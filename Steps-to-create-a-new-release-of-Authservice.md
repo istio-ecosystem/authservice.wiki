@@ -1,6 +1,6 @@
 ## Pre-Flight Checks
 1. Before starting, consider whether all of the related github issues have been tested (aka story acceptance has been performed).
-1. Make sure that the auto-generated docs are up to date using `rm docs/README.md && make docs` from the top-level directory of the repo.
+1. Make sure that the auto-generated docs are up to date using `rm docs/README.md && make docs` from the top-level directory of the repo. Commit and push the readme file if there were any changes.
 1. Check to ensure that any documentation related to those new features/bugs has been updated as part of those commits.
 
 ## Preparing the Draft Release
