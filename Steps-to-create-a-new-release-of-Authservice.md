@@ -1,6 +1,6 @@
 ## Pre-Flight Checks
 1. Before starting, consider whether all of the related github issues have been tested (aka story acceptance has been performed).
-1. Make sure that the auto-generated docs are up to date using `rm docs/README.md && make docs` from the top-level directory of the repo. Commit and push the readme file if there were any changes.
+1. Make sure that the auto-generated docs are up to date using `make docs` from the top-level directory of the repo. Commit and push the readme file if there were any changes.
 1. Check to ensure that any documentation related to those new features/bugs has been updated as part of those commits.
 
 ## Preparing the Draft Release
@@ -9,7 +9,25 @@
 1. On [this](https://github.com/istio-ecosystem/authservice/releases) page, click the Draft a New Release button
 1. Enter the tag name that you just pushed. It should auto-complete.
 1. As the title, use `v<version_number>` (note the `v` is prepended here).
-1. Enter the release notes as the description. Consider using these section headers: New Features, Bugs Fixed, Breaking Changes, Known Limitations. Consider providing links to all of the fixed github issues. Also consider providing links to any changed documentation pages.
+1. Enter the release notes as the description. Consider using these section headers: New Features, Bugs Fixed, Breaking Changes, Known Limitations. Consider providing links to all of the fixed github issues. Also consider providing links to any changed documentation pages.  Here is a template to use for the release notes:
+
+      ```
+      # New Features
+      - Issue #63: Support http proxy servers when exchanging authcode for token
+        - See new configuration option `proxy_uri` in [docs/README.md](docs/README.md)
+      
+      # Bugs Fixed
+      - Issue #79: authservice fails to exchange authorization code for access token with keycloak
+      
+      # Breaking Changes
+      None
+      
+      # Known Limitations
+      No changes to known limitations (see previous release notes).
+      
+      The container image for this release can be found here: https://github.com/istio-ecosystem/authservice/packages/42399
+      ```
+
 1. Click Save Draft.
 1. Tag the container image that you built, e.g. `docker tag 56b8339410b6 docker.pkg.github.com/istio-ecosystem/authservice/authservice:0.3.0-56b8339410b6`. By convention, use the release version number and the container ID in the tag name, as shown here.
 1. If you have not already done it, create a personal access token, used to authenticate in the next step.
