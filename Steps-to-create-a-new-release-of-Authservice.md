@@ -3,7 +3,7 @@
 1. On [this](https://github.com/istio-ecosystem/authservice/releases) page, click Draft a new release
 1. Enter the tag name
 1. As the title, use `v<version_number>`
-1. Enter the description
+1. Enter the description of the release notes. Consider using these section headers: New Features, Bugs Fixed, Breaking Changes, Known Limitations
 1. Click Save Draft
 1. Tag the image that you built, e.g. `docker tag 56b8339410b6 docker.pkg.github.com/istio-ecosystem/authservice/authservice:0.3.0-56b8339410b6`
 1. If you have not already done it, create a personal access token
