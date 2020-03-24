@@ -45,4 +45,4 @@
 ## Publishing the Draft Release
 1. Consider asking other team members to review the draft release notes for accuracy and omissions before publishing.
 1. When you are ready to publish the draft release to make it public, click the Edit button for that release and click its Publish Release button.
-1. Go to istio.slack.com and announce the release in the #oidc-proposal channel, and also cross-post it to the #security channel.
+1. Go to istio.slack.com and announce the release in the #oidc-proposal channel, and also cross-post it to the #security channel. 🎉
