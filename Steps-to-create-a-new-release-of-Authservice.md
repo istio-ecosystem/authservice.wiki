@@ -1,8 +1,8 @@
 ## Pre-Flight Checks
 1. Before starting, consider whether all of the related github issues have been tested (aka story acceptance has been performed).
-1. Make sure that the auto-generated docs are up to date using `make docs` from the top-level directory of the repo. Commit and push the readme file if there were any changes.
 1. Make sure the commit of master that you want to release has passed tests on CI: https://github.com/istio-ecosystem/authservice/actions
-1. Check to ensure that any documentation related to those new features/bugs has been updated as part of those commits.
+1. Check to ensure that any project documentation related to those new features/bugs has been updated as part of those commits, if needed.
+1. Make sure that the auto-generated docs are up to date using `make docs` from the top-level directory of the repo. Commit and push the readme file if there were any changes.
 
 ## Preparing the Draft Release
 1. Tag the version of the code that you want to release. `git tag <version_number> <commit_sha>` where version number is in the format `0.2.0` (note that there is no `v` in the version number). If you omit the git sha argument then git will tag the latest commit on your current branch.
