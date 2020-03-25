@@ -64,3 +64,5 @@ To finish setting up CLion:
 17. Run both of the new targets that you just created to compile and run tests
 18. Adjust the auto-format settings to conform to the project's preferred settings. Open the CLion Preferences dialog, unfold Editor, unfold Code Style, choose C/C++, switch the Scheme to "Project", click on "Set from..." and choose "Google". Note that you must quit and restart CLion for this change to take effect, even though CLion will not tell you that.
 19. Optional: If you are using [git-duet](https://github.com/git-duet/git-duet) with `rubymine-git-wrapper`, then open the CLion Preferences dialog box, unfold Version Control, choose Git, change the Path to Git executable to be the path to the executable, e.g. `/usr/local/bin/rubymine-git-wrapper`. This will enable making commits in the CLion UI using the appropriate git-duet settings.
+
+Note: The first time that you run unit tests in CLion, a dialog box will appear that says "Please update 'Google Test' past ba96d0b...". This has already been done, so you can ignore this warning.
