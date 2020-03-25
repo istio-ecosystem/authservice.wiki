@@ -52,7 +52,7 @@ To finish setting up CLion:
        ```
     1. Click Apply
     1. Click '+' and choose Bazel Command.
-    1. Name: `Build and Run All Tests`
+    1. Name: `Build All Prod Code`
     1. Target expression: `//src/...`
     1. Bazel command: `build`
     1. Bazel flags:
