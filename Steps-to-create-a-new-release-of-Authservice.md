@@ -30,7 +30,7 @@
       ```
 
 1. Click Save Draft.
-1. Tag the container image that you built, e.g. `docker tag 56b8339410b6 docker.pkg.github.com/istio-ecosystem/authservice/authservice:0.3.0-56b8339410b6`. By convention, use the release version number and the container ID in the tag name, as shown here.
+1. Tag the container image that you built, e.g. `docker tag 56b8339410b6 docker.pkg.github.com/istio-ecosystem/authservice/authservice:0.3.0-123gitShaImageWasBuiltFrom456`. By convention, use the release version number and the git sha in the tag name, as shown here.
 1. If you have not already done it, create a personal access token, used to authenticate in the next step.
    1. Visit https://github.com/settings/tokens/new
    1. Fill in the Note field
