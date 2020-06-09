@@ -1,5 +1,17 @@
 **Update March 25, 2020:** The new MacOS command line tools v11.4 that just recently came out cannot compile the version of Boost that Authservice uses. As a workaround, you can download and install `Command_Line_Tools_for_Xcode_11.3.1.dmg` from the Apple Developer web site.
 
+You can see which version of the command line tools you have installed using `pkgutil --pkg-info=com.apple.pkg.CLTools_Executables`. E.g.:
+
+```bash
+% pkgutil --pkg-info=com.apple.pkg.CLTools_Executables
+package-id: com.apple.pkg.CLTools_Executables
+version: 11.3.1.0.1.1576735732
+volume: /
+location: /
+install-time: 1591727491
+groups: com.apple.FindSystemFiles.pkg-group
+```
+
 ## Setup Instructions
 
 First install CLion and Bazel.
